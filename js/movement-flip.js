@@ -23,8 +23,9 @@
       var back = document.createElement('img');
       back.src = img.getAttribute('data-flip-src');
       back.alt = img.getAttribute('data-flip-alt') || '';
-      back.width = img.width || img.getAttribute('width');
-      back.height = img.getAttribute('height');
+      back.setAttribute('width', img.getAttribute('width'));
+      back.setAttribute('height', img.getAttribute('height'));
+      if (img.getAttribute('data-flip-srcset')) { back.srcset = img.getAttribute('data-flip-srcset'); back.sizes = img.sizes; }
       back.loading = 'lazy';
       back.decoding = 'async';
       back.className = 'mm-back';
@@ -55,6 +56,8 @@
     });
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  // Not needed for first paint: build the cards when the browser is idle
+  function later() { (window.requestIdleCallback || function (f) { setTimeout(f, 200); })(init, { timeout: 2000 }); }
+  if (document.readyState === 'complete') later();
+  else window.addEventListener('load', later);
 })();

@@ -29,5 +29,7 @@
         link.classList.toggle('nav__link--active',link.getAttribute('href')===path);
       });
       window.initStickyNav&&window.initStickyNav();
+      // tells main.js the nav is in the page (replaces a page-wide MutationObserver)
+      document.dispatchEvent(new Event('bpt:header-ready'));
     });
 })();

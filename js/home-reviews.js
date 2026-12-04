@@ -119,12 +119,15 @@
         return;
       }
       if (url.protocol !== 'https:' && url.protocol !== 'http:') return;
+      // Google avatars come at 128px; ask for 88px (2x the 44px circle)
+      if (/googleusercontent\.com$/.test(url.hostname)) url = new URL(url.href.replace(/=s\d+(-|$)/, '=s88$1'));
       var image = document.createElement('img');
       image.alt = '';
       image.width = 44;
       image.height = 44;
       image.referrerPolicy = 'no-referrer';
       image.decoding = 'async';
+      image.loading = 'lazy';
       image.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover';
       image.addEventListener('error', function(){ image.remove(); });
       image.src = url.href;

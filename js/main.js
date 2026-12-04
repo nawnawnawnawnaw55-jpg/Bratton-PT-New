@@ -29,7 +29,9 @@
 (function(){
   var BREAKPOINT = 768;
   // Header height differs between phone and wider layouts, so cache one value per layout.
-  var CACHE_KEY = 'headerHeight:' + (window.innerWidth < BREAKPOINT ? 'm' : 'd');
+  // matchMedia avoids the forced layout that reading window.innerWidth can trigger
+  var mobileMQ = window.matchMedia('(max-width: ' + (BREAKPOINT - 1) + 'px)');
+  var CACHE_KEY = 'headerHeight:' + (mobileMQ.matches ? 'm' : 'd');
   var siteHeader = document.getElementById('site-header');
 
   // 1. Immediately apply cached height (subsequent page loads — no flicker)
@@ -41,7 +43,7 @@
   }
 
   // 2. After header renders, measure actual height and cache it
-  var wasMobile = window.innerWidth < BREAKPOINT;
+  var wasMobile = mobileMQ.matches;
   var measured = false;
 
   function measureAndCache() {
@@ -85,7 +87,7 @@
 
   // 3. On resize crossing the breakpoint, invalidate cache so next page re-measures
   window.addEventListener('resize', function() {
-    var isMobile = window.innerWidth < BREAKPOINT;
+    var isMobile = mobileMQ.matches;
     if (isMobile !== wasMobile) {
       wasMobile = isMobile;
       siteHeader && (siteHeader.style.minHeight = '');
@@ -399,18 +401,12 @@
       });
       obs2.observe(siteHeader, { childList: true, subtree: true });
     }
-    // Fallback: watch the whole document
-    var bodyObs = new MutationObserver(function() {
+    // header.js signals when it has inserted the nav (replaces a page-wide MutationObserver)
+    document.addEventListener('bpt:header-ready', function onReady() {
       setupMenu();
-      if (initialized) bodyObs.disconnect();
-    });
-    bodyObs.observe(document.documentElement, { childList: true, subtree: true });
-
-    // Safety timeout: stop observing after 5 seconds
-    setTimeout(function() {
       if (obs2) obs2.disconnect();
-      bodyObs.disconnect();
-    }, 5000);
+      document.removeEventListener('bpt:header-ready', onReady);
+    });
   }
 
 })();
@@ -423,6 +419,7 @@
   if (!siteHeader) return;
 
   var lastScrollY = window.scrollY;
+  var phoneMQ = window.matchMedia('(max-width: 767px)');
   var upAccumulator = 0;
   var ticking = false;
   var HIDE_THRESHOLD = 80;    // don't hide until scrolled past this
@@ -430,7 +427,7 @@
 
   function onScroll() {
     var currentScrollY = window.scrollY;
-    var isMobile = window.innerWidth < 768;
+    var isMobile = phoneMQ.matches;
 
     if (!isMobile) {
       // Desktop: header scrolls away naturally — reset any mobile state.
