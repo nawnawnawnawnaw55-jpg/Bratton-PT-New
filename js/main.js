@@ -27,8 +27,9 @@
 // stores it in sessionStorage, and subsequent page loads reserve that exact
 // space before the fetch completes.
 (function(){
-  var CACHE_KEY = 'headerHeight';
   var BREAKPOINT = 768;
+  // Header height differs between phone and wider layouts, so cache one value per layout.
+  var CACHE_KEY = 'headerHeight:' + (window.innerWidth < BREAKPOINT ? 'm' : 'd');
   var siteHeader = document.getElementById('site-header');
 
   // 1. Immediately apply cached height (subsequent page loads — no flicker)
@@ -57,7 +58,9 @@
           if (window.sessionStorage) {
             sessionStorage.setItem(CACHE_KEY, h);
           }
-          siteHeader.style.minHeight = h + 'px';
+          // The real header is in place now; drop the reserved height so a stale
+          // value can never leave an empty (white) band under the header.
+          siteHeader.style.minHeight = '';
           measured = true;
         }
       });
@@ -85,10 +88,8 @@
     var isMobile = window.innerWidth < BREAKPOINT;
     if (isMobile !== wasMobile) {
       wasMobile = isMobile;
-      measured = false;
-      if (window.sessionStorage) {
-        sessionStorage.removeItem(CACHE_KEY);
-      }
+      siteHeader && (siteHeader.style.minHeight = '');
+      CACHE_KEY = 'headerHeight:' + (isMobile ? 'm' : 'd');
     }
   });
 })();

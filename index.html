@@ -22,8 +22,8 @@
 <meta name="twitter:title" content="Bratton Physical Therapy | Slidell, LA">
 <meta name="twitter:description" content="One-on-One Care That Stays With You Through Recovery in Slidell, LA.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalClinic","name":"Bratton Physical Therapy","address":{"@type":"PostalAddress","streetAddress":"1346 Lindberg Drive Suite 3","addressLocality":"Slidell","addressRegion":"LA","postalCode":"70458"},"telephone":"9856415825","url":"https://www.brattonphysicaltherapy.com/"}</script>
-<link rel="preload" as="image" href="/files/photos/hero-desktop.jpeg" media="(min-width: 769px)" fetchpriority="high">
-<link rel="preload" as="image" href="/files/photos/hero-mobile.jpeg" media="(max-width: 768px)" fetchpriority="high">
+<link rel="preload" as="image" href="/files/photos/hero-desktop.webp" media="(min-width: 769px)" fetchpriority="high">
+<link rel="preload" as="image" href="/files/photos/hero-mobile.webp" media="(max-width: 768px)" fetchpriority="high">
 
 
 
@@ -562,7 +562,7 @@ html {
 .hero__bg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0}
 /* Mobile: hide desktop bg, show vertical mobile bg */
 .hero__bg--mobile{display:none}
-@media(max-width:768px){.hero__bg:not(.hero__bg--mobile){display:none}.hero__bg--mobile{display:block;transform:scaleX(-1);background-attachment:scroll}}
+@media(max-width:768px){.hero__bg:not(.hero__bg--mobile){display:none}.hero__bg--mobile{display:block;background-attachment:scroll}}
 .hero__overlay{position:absolute;inset:0;z-index:1;background:rgba(0,0,0,0.55);display:flex;align-items:center}
 /* Hero with logo overlap needs extra bottom padding for the logo */
 .hero--logo-overlap{padding-bottom:clamp(40px,8vw,80px)}
@@ -1080,6 +1080,57 @@ html {
   src: url('/files/fonts/montserrat-800-latin.woff2') format('woff2');
 }
 </style>
+<style id="hero-wall-fit">
+/* Hero: one flat gray layer over the photo (same on desktop and phone); text stays on the white wall */
+.hero__overlay{background:rgba(51,51,51,.12)}
+@media(max-width:768px){.hero__overlay{background:rgba(191,191,191,.08)}}
+.hero__title,.hero__subtitle{text-shadow:0 1px 3px rgba(0,0,0,.45)}
+@media(min-width:769px){
+  /* photo is cropped to 2:1; hero height keeps Jena's head and the patient in frame */
+  .hero{min-height:0;height:clamp(34.5vw,75vh,50vw);padding-bottom:0}
+  .hero__bg:not(.hero__bg--mobile){background-size:cover;background-position:50% 62%}
+  /* text lives in the wall: right of Jena (39%), left of the doorway (88%), above the patient */
+  .hero__overlay{display:grid;grid-template-rows:62fr 38fr;align-items:center}
+  .hero__overlay .container{max-width:none;width:100%;margin:0;padding:0 12% 0 39%;overflow:visible}
+  .hero__title{font-size:clamp(.95rem,2.3vw,2.9rem);max-width:none;margin-bottom:clamp(4px,.6vw,12px)}
+  .hero__subtitle{font-size:clamp(.7rem,1.1vw,1.35rem);max-width:none;margin-bottom:clamp(8px,1.1vw,22px)}
+  .hero__cta{gap:clamp(6px,.7vw,14px)}
+  .hero__cta .btn--lg{font-size:clamp(.6rem,.85vw,1.05rem);padding:clamp(6px,.75vw,16px) clamp(10px,1.4vw,30px)}
+}
+@media(max-width:768px){
+  /* phone: photo starts just above Jena; text sits in the open wall to her right, above the patient (all vw so it scales) */
+  .hero{min-height:0;height:auto;aspect-ratio:1200/1260;padding-bottom:0;display:block}
+  .hero__bg--mobile{background-size:cover;background-repeat:no-repeat;background-position:50% 50%}
+  .hero__overlay{position:absolute;inset:0;display:block}
+  .hero__overlay .container{position:absolute;left:36%;right:3%;top:9%;max-width:none;margin:0;padding:0;overflow:visible}
+  .hero__title{font-size:4vw;line-height:1.12;margin:0 0 1.4vw;max-width:none}
+  .hero__subtitle{font-size:2.9vw;line-height:1.28;margin:0 0 2vw;max-width:none}
+  .hero__cta{flex-direction:column;align-items:stretch;gap:1.6vw}
+  .hero__cta .btn,.hero__cta .btn--lg{white-space:nowrap;text-align:center;width:100%;font-size:2.45vw;padding:1.7vw 2vw;letter-spacing:0;min-height:0;line-height:1.2}
+}
+.recovery__close{text-align:center;max-width:640px;margin:clamp(24px,4vw,40px) auto 0}
+.recovery__close p{color:#fff;font-size:clamp(1rem,1.6vw,1.15rem);line-height:1.6;margin:0 0 18px}
+</style>
+<style id="value-props-row">
+/* Phones: the three value props sit in one row; only very narrow phones (<340px) stack */
+@media (min-width:340px) and (max-width:767px){
+  .value-props__grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:20px}
+  .value-prop{padding:8px 2px;gap:8px}
+  .value-prop__icon{width:48px;height:48px}
+  .value-prop__icon img{width:26px!important;height:26px!important}
+  .value-prop h3{font-size:clamp(.66rem,3.3vw,.8rem);line-height:1.2;overflow-wrap:anywhere}
+  .value-prop p{font-size:clamp(.66rem,3vw,.72rem);line-height:1.35}
+}
+</style>
+<style id="smooth-image-edges">
+/* Photo edges are cut with SVG masks: anti-aliased and they stay clean while cards move or zoom */
+.angular-scroll-item .mm-stack,.angular-scroll-item>img{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='16'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='16'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.service-card__img{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='200%25' rx='8'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='200%25' rx='8'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.recovery__phase img{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='8'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='8'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.svc-layout__img{border-radius:8px;box-shadow:var(--shadow-md);line-height:0}.svc-layout__img img{display:block;box-shadow:none}
+.svc-layout__img img{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='8'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='8'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+img[src*="/files/photos/staff/"]{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='50%25' cy='50%25' r='50%25'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='50%25' cy='50%25' r='50%25'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+</style>
 </head>
 <body>
 <div id="site-header">
@@ -1316,8 +1367,8 @@ html {
 
    <!-- ===== HERO with logo overlap ===== -->
    <section class="hero hero--logo-overlap">
-      <div class="hero__bg" style="background-image:url('/files/photos/hero-desktop.jpeg');background-position:50% 60%"></div>
-      <div class="hero__bg hero__bg--mobile" style="background-image:url('/files/photos/hero-mobile.jpeg');background-position:50% 30%"></div>
+      <div class="hero__bg" style="background-image:url('/files/photos/hero-desktop.webp');background-position:50% 62%"></div>
+      <div class="hero__bg hero__bg--mobile" style="background-image:url('/files/photos/hero-mobile.webp');background-position:50% 50%"></div>
     <div class="hero__overlay"><div class="container"><h1 class="hero__title">Physical Therapy Before & After Surgery in Slidell</h1><p class="hero__subtitle">Care That Stays With You Every Step of the Way</p><div class="hero__cta"><a href="/booking/" class="btn btn--accent btn--lg">Request Appointment</a><a href="/services/workers-compensation/" class="btn btn--outline btn--lg">Injured at Work? Start Here</a></div></div></div>
     <div class="hero__logo-strip">
     </div>
@@ -1337,15 +1388,15 @@ html {
       <div class="section-title"><h2>Movement Is Medicine</h2><p>Physical therapy that moves with you, at your pace, on your terms.</p></div>
       <div class="angular-scroll-cluster" id="angular-scroll-cluster">
         <div class="angular-scroll-item angular-scroll-item--1 reveal-on-scroll" data-parallax-speed="0.7" data-reveal-dir="left">
-<img src="/files/photos/movement-medicine-1.jpg" alt="Physical therapy treatment" width="533" height="400" loading="lazy">
+<img src="/files/photos/movement-medicine-1.webp" data-flip-src="/files/photos/movement-medicine-1-b.webp" data-flip-alt="Therapist checking a patient's squat form" alt="Patient strengthening her legs on the leg press" width="600" height="400" loading="lazy">
           <div class="angular-scroll-item__fallback" style="display:none; background:var(--primary); width:100%;height:100%;align-items:center;justify-content:center;border-radius:var(--radius-lg)"><span style="color:#fff;font-family:var(--font-heading);font-weight:800;font-size:clamp(2rem,6vw,4rem)">PT</span></div>
         </div>
         <div class="angular-scroll-item angular-scroll-item--2 reveal-on-scroll" data-parallax-speed="1.6" data-reveal-dir="right">
-<img src="/files/photos/movement-medicine-2.jpg" alt="Therapy session" width="600" height="803" loading="lazy">
+<img src="/files/photos/movement-medicine-2.webp" data-flip-src="/files/photos/movement-medicine-2-b.webp" data-flip-alt="Patient walking on the anti-gravity treadmill" alt="Therapist coaching a patient through a leg exercise" width="600" height="804" loading="lazy">
           <div class="angular-scroll-item__fallback" style="display:none; background:var(--accent); width:100%;height:100%;align-items:center;justify-content:center;border-radius:var(--radius-lg)"><span style="color:#fff;font-family:var(--font-heading);font-weight:800;font-size:clamp(2rem,6vw,4rem)">RX</span></div>
         </div>
         <div class="angular-scroll-item angular-scroll-item--3 reveal-on-scroll" data-parallax-speed="0.9" data-reveal-dir="bottom">
-<img src="/files/photos/movement-medicine-3.jpg" alt="Rehabilitation" width="535" height="400" loading="lazy">
+<img src="/files/photos/movement-medicine-3.webp" data-flip-src="/files/photos/movement-medicine-3-b.webp" data-flip-alt="Patient doing a dumbbell row on the treatment table" alt="Patient pulling a cable row in the clinic gym" width="600" height="400" loading="lazy">
           <div class="angular-scroll-item__fallback" style="display:none; background:var(--primary-dark); width:100%;height:100%;align-items:center;justify-content:center;border-radius:var(--radius-lg)"><span style="color:#fff;font-family:var(--font-heading);font-weight:800;font-size:clamp(2rem,6vw,4rem)">RE</span></div>
         </div>
       </div>
@@ -1361,14 +1412,14 @@ html {
       <div class="service-carousel-wrap">
         <button class="carousel-arrow carousel-arrow--left" aria-label="Previous">&#x2039;</button>
         <div class="service-grid" id="service-grid">
-          <a href="/services/therapeutic-exercise/" class="service-card"><img src="/files/services/therapeutic-exercise.webp" alt="" class="service-card__img" loading="lazy"><div class="service-card__body"><h3 class="service-card__title">Therapeutic Exercise</h3></div></a>
-          <a href="/services/dry-needling-certified/" class="service-card"><img src="/files/services/dry-needling-certified.webp" alt="" class="service-card__img" loading="lazy"><div class="service-card__body"><h3 class="service-card__title">Dry Needling</h3></div></a>
-          <a href="/services/cupping/" class="service-card"><img src="/files/services/cupping.webp" alt="" class="service-card__img" loading="lazy"><div class="service-card__body"><h3 class="service-card__title">Cupping</h3></div></a>
-          <a href="/services/mckenzie-method/" class="service-card"><img src="/files/services/mckenzie-method.webp" alt="" class="service-card__img" loading="lazy"><div class="service-card__body"><h3 class="service-card__title">McKenzie Method</h3></div></a>
-          <a href="/services/gait-balance-training/" class="service-card"><img src="/files/services/gait-balance-training.webp" alt="" class="service-card__img" loading="lazy"><div class="service-card__body"><h3 class="service-card__title">Gait & Balance</h3></div></a>
-          <a href="/services/blood-flow-restriction-therapy/" class="service-card"><img src="/files/services/blood-flow-restriction-therapy.webp" alt="" class="service-card__img" loading="lazy"><div class="service-card__body"><h3 class="service-card__title">Blood Flow Restriction</h3></div></a>
-          <a href="/services/strength-conditioning/" class="service-card"><img src="/files/services/strength-conditioning.webp" alt="" class="service-card__img" loading="lazy"><div class="service-card__body"><h3 class="service-card__title">Strength & Conditioning</h3></div></a>
-          <a href="/services/workers-compensation/" class="service-card"><img src="/files/services/workers-compensation.webp" alt="" class="service-card__img" loading="lazy"><div class="service-card__body"><h3 class="service-card__title">Workers Comp</h3></div></a>
+          <a href="/services/therapeutic-exercise/" class="service-card"><img src="/files/services/therapeutic-exercise.webp" alt="Patient doing a resistance band stretch on a treatment table" class="service-card__img" width="400" height="400" loading="lazy"><div class="service-card__body"><h3 class="service-card__title">Therapeutic Exercise</h3></div></a>
+          <a href="/services/dry-needling-certified/" class="service-card"><img src="/files/services/dry-needling-certified.webp" alt="Therapist performing dry needling on a patient's back" class="service-card__img" width="400" height="400" loading="lazy"><div class="service-card__body"><h3 class="service-card__title">Dry Needling</h3></div></a>
+          <a href="/services/cupping/" class="service-card"><img src="/files/services/cupping.webp" alt="Silicone cupping therapy cups on a patient's back" class="service-card__img" width="400" height="400" loading="lazy"><div class="service-card__body"><h3 class="service-card__title">Cupping</h3></div></a>
+          <a href="/services/mckenzie-method/" class="service-card"><img src="/files/services/mckenzie-method.webp" alt="Jena guiding a patient through a McKenzie Method exercise" class="service-card__img" width="400" height="400" loading="lazy"><div class="service-card__body"><h3 class="service-card__title">McKenzie Method</h3></div></a>
+          <a href="/services/gait-balance-training/" class="service-card"><img src="/files/services/gait-balance-training.webp" alt="Patient practicing step-ups for gait and balance training" class="service-card__img" width="400" height="400" loading="lazy"><div class="service-card__body"><h3 class="service-card__title">Gait & Balance</h3></div></a>
+          <a href="/services/blood-flow-restriction-therapy/" class="service-card"><img src="/files/services/blood-flow-restriction-therapy.webp" alt="Woman doing a core exercise on a mat" class="service-card__img" width="400" height="400" loading="lazy"><div class="service-card__body"><h3 class="service-card__title">Blood Flow Restriction</h3></div></a>
+          <a href="/services/strength-conditioning/" class="service-card"><img src="/files/services/strength-conditioning.webp" alt="Resistance band strength training in the clinic gym" class="service-card__img" width="400" height="400" loading="lazy"><div class="service-card__body"><h3 class="service-card__title">Strength & Conditioning</h3></div></a>
+          <a href="/services/workers-compensation/" class="service-card"><img src="/files/services/workers-compensation.webp" alt="Worker helping an injured coworker on a job site" class="service-card__img" width="400" height="400" loading="lazy"><div class="service-card__body"><h3 class="service-card__title">Workers Comp</h3></div></a>
         </div>
         <button class="carousel-arrow carousel-arrow--right show" aria-label="Next">&#x203A;</button>
       </div>
@@ -1389,30 +1440,26 @@ html {
   <section class="section recovery">
     <div class="container">
       <div class="section-title">
-        <h2>The Recovery Process</h2>
-        <p>Learn about the 5 phases of recovery</p>
+        <h2>One Therapist. Your Whole Recovery.</h2>
+        <p>The therapist who evaluates you is the one who treats you, every visit.</p>
       </div>
       <div class="recovery__tabs">
         <button class="recovery__tab recovery__tab--active">1</button>
         <button class="recovery__tab">2</button>
         <button class="recovery__tab">3</button>
-        <button class="recovery__tab">4</button>
-        <button class="recovery__tab">5</button>
       </div>
       <div class="recovery__content" id="phase-0">
-        <div class="recovery__phase"><div><h3>Pain Relief</h3><p>Reducing pain, swelling, and inflammation is the focus of this phase. Elevation, compression, appropriate medication, and education help protect the injured area and manage symptoms safely.</p></div><img src="/files/services/pain-relief.webp" alt="" loading="lazy"></div>
+        <div class="recovery__phase"><div><h3>Stronger at Your Pace</h3><p>As the pain fades, we rebuild your strength safely. Hit a plateau or worried about getting hurt again? We're right there with you.</p></div><img src="/files/photos/recovery-step-up.webp" alt="Jena coaching a patient through step-ups beside the cable machine" width="800" height="527" loading="lazy" style="object-position:45% 0%"></div>
       </div>
       <div class="recovery__content" id="phase-1" hidden>
-        <div class="recovery__phase"><div><h3>Introduce Movement</h3><p>Passive and manual therapy, active range-of-motion exercises, and light cardio gently restore movement while keeping the heart and lungs working without stressing the injury.</p></div><img src="/files/services/therapeutic-exercise.webp" alt="" loading="lazy"></div>
+        <div class="recovery__phase"><div><h3>Back to Real Life</h3><p>Stairs. Lifting. Work. Your sport. We practice the moves your life actually needs until they feel easy again.</p></div><img src="/files/photos/recovery-knee-measurement.webp" alt="Jena measuring a patient's knee range of motion with a goniometer" width="800" height="474" loading="lazy" style="object-position:45% 35%"></div>
       </div>
       <div class="recovery__content" id="phase-2" hidden>
-        <div class="recovery__phase"><div><h3>Strengthening</h3><p>Healing tissues are progressively loaded to rebuild strength. Low-stress neuromuscular re-education and balance training help regain stability and basic function.</p></div><img src="/files/services/strength-conditioning.webp" alt="" loading="lazy"></div>
+        <div class="recovery__phase"><div><h3>After Your Last Visit</h3><p>You leave with a simple routine to stay strong. If something flares up down the road, call and you'll see the same therapist again.</p></div><img src="/files/photos/recovery-home-exercise-plan.webp" alt="Jena reviewing a patient's home exercise plan" width="800" height="521" loading="lazy" style="object-position:60% 0%"></div>
       </div>
-      <div class="recovery__content" id="phase-3" hidden>
-        <div class="recovery__phase"><div><h3>Functional Retraining</h3><p>New strength translates into real-world movement by retraining everyday patterns such as walking, lifting, and reaching for a safe return to daily activities.</p></div><img src="/files/services/gait-balance-training.webp" alt="" loading="lazy"></div>
-      </div>
-      <div class="recovery__content" id="phase-4" hidden>
-        <div class="recovery__phase"><div><h3>Recovery & Prevention</h3><p>Controlled, goal-specific training prepares you to return to sport, work, or recreation while building habits that help prevent re-injury.</p></div><img src="/files/services/recovery-prevention.webp" alt="" loading="lazy"></div>
+      <div class="recovery__close">
+        <p>Having surgery? Start with us before your procedure and come back to the same team after. You never have to start your story over.</p>
+        <a href="/booking/" class="btn btn--accent btn--lg">Book Your Visit</a>
       </div>
     </div>
   </section>
@@ -1438,5 +1485,6 @@ html {
 <!-- Scroll Reveal scripting -->
 
 
+<script src="/js/movement-flip.js" defer></script>
 </body>
 </html>

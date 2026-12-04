@@ -1114,6 +1114,15 @@ html {
   src: url('/files/fonts/montserrat-800-latin.woff2') format('woff2');
 }
 </style>
+<style id="smooth-image-edges">
+/* Photo edges are cut with SVG masks: anti-aliased and they stay clean while cards move or zoom */
+.angular-scroll-item .mm-stack,.angular-scroll-item>img{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='16'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='16'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.service-card__img{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='200%25' rx='8'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='200%25' rx='8'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.recovery__phase img{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='8'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='8'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.svc-layout__img{border-radius:8px;box-shadow:var(--shadow-md);line-height:0}.svc-layout__img img{display:block;box-shadow:none}
+.svc-layout__img img{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='8'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='8'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+img[src*="/files/photos/staff/"]{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='50%25' cy='50%25' r='50%25'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='50%25' cy='50%25' r='50%25'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+</style>
 </head>
 <body>
 <div id="site-header">
@@ -1352,7 +1361,7 @@ html {
   <section class="wc-hero">
     <div class="container">
       <h1>Workers' Compensation</h1>
-      <img src="/files/services/workers-compensation.jpg" alt="Workers' Compensation Physical Therapy" loading="lazy">
+      <img src="/files/services/workers-compensation.jpg" alt="Worker helping an injured coworker on a job site" width="400" height="260" loading="lazy">
       <p style="font-size:1.2rem;font-weight:600;margin-bottom:8px">Helping You Recover and Return to Work Faster</p>
       <p style="max-width:700px;margin:0 auto 24px">Fast scheduling, job-specific rehab, and clear communication so nothing slows your recovery down.</p>
       <a href="tel:9856415825" class="btn btn--accent btn--lg" style="margin-right:8px">Call (985) 641-5825</a>
